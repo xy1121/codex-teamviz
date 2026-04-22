@@ -17,7 +17,7 @@ LEGACY_SKILL_NAMES = ["teamviz-observer"]
 
 
 def ignore_runtime(_, names):
-    ignored = {"data", "__pycache__", ".git", ".DS_Store"}
+    ignored = {"data", "dist", "__pycache__", ".git", ".DS_Store"}
     return {name for name in names if name in ignored}
 
 

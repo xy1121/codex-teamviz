@@ -34,7 +34,7 @@ DEFAULT_PORT = int(os.environ.get("TEAMVIZ_PORT", "4317"))
 PROTOCOL_VERSION = "2024-11-05"
 TRANSPORT_MODE = "content-length"
 MAX_RECENT_EVENTS = int(os.environ.get("TEAMVIZ_MAX_EVENTS", "200"))
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.2.1"
 
 ROLE_LIBRARY: dict[str, dict[str, str]] = {
     "lead": {
