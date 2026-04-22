@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamViz</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="appShell">
+    <aside class="sidebar panel">
+      <div class="sidebarHeader">
+        <div class="eyebrow">Live Room</div>
+        <h1>TeamViz</h1>
+        <p id="roomSummary" class="subtle">Waiting for a team session…</p>
+      </div>
+
+      <div class="stats">
+        <article class="statCard">
+          <div class="statLabel">Server</div>
+          <div id="serverUrl" class="statValue">-</div>
+        </article>
+        <article class="statCard">
+          <div class="statLabel">Session</div>
+          <div id="activeSession" class="statValue">-</div>
+        </article>
+        <article class="statCard">
+          <div class="statLabel">Members</div>
+          <div id="memberCount" class="statValue">0</div>
+        </article>
+      </div>
+
+      <div class="sectionTitle">Room Members</div>
+      <div id="members" class="memberList"></div>
+    </aside>
+
+    <main class="chatShell panel">
+      <header class="chatHeader">
+        <div>
+          <div class="eyebrow">Team Group Chat</div>
+          <h2 id="chatTitle">No active session</h2>
+          <p id="statusLine" class="subtle">No active team session yet. Use TeamViz tools to start one.</p>
+        </div>
+        <div class="chatMeta">
+          <div class="metaPill"><span class="metaLabel">Events</span><span id="eventCount">0</span></div>
+          <div class="metaPill"><span class="metaLabel">Live</span><span>Auto-refresh</span></div>
+        </div>
+      </header>
+
+      <section id="chatFeed" class="chatFeed"></section>
+
+      <footer class="composerHint">
+        <div class="composerAvatar">TV</div>
+        <div class="composerBox">
+          TeamViz is read-only here. Agents post into this room through MCP events and task updates.
+        </div>
+      </footer>
+    </main>
+
+    <aside class="taskShell panel">
+      <header class="taskHeader">
+        <div class="eyebrow">Workstreams</div>
+        <h2>Task Board</h2>
+      </header>
+      <section class="protocolPanel">
+        <div class="sectionTitle">Team Protocol</div>
+        <div class="protocolMeta">
+          <article class="protocolCard">
+            <div class="protocolLabel">Task Type</div>
+            <div id="protocolTaskType" class="protocolValue">-</div>
+          </article>
+          <article class="protocolCard">
+            <div class="protocolLabel">Lead Rule</div>
+            <div id="protocolLeadRule" class="protocolValue">-</div>
+          </article>
+        </div>
+        <div class="protocolBlock">
+          <div class="protocolBlockTitle">Phase Order</div>
+          <div id="phaseRail" class="phaseRail"></div>
+        </div>
+        <div class="protocolBlock">
+          <div class="protocolBlockTitle">Dispatch Packet</div>
+          <div id="dispatchPacket" class="chipRail"></div>
+        </div>
+        <div class="protocolBlock">
+          <div class="protocolBlockTitle">Escalation</div>
+          <div id="protocolEscalation" class="protocolCopy subtle">-</div>
+        </div>
+        <div class="protocolBlock">
+          <div class="protocolBlockTitle">Roster Reason</div>
+          <div id="protocolReason" class="protocolCopy subtle">-</div>
+        </div>
+      </section>
+      <div id="taskBoard" class="taskBoard"></div>
+    </aside>
+  </div>
+
+  <template id="memberTemplate">
+    <article class="memberCard">
+      <div class="avatar"></div>
+      <div class="memberBody">
+        <div class="memberTop">
+          <span class="memberName"></span>
+          <span class="presence"></span>
+        </div>
+        <div class="memberRole"></div>
+        <div class="memberMeta subtle"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="messageTemplate">
+    <article class="messageRow">
+      <div class="avatar"></div>
+      <div class="messageBody">
+        <div class="messageMeta">
+          <span class="messageName"></span>
+          <span class="messageRole"></span>
+          <span class="timestamp"></span>
+        </div>
+        <div class="messageBubble">
+          <div class="messageText"></div>
+          <div class="messageTags"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="systemTemplate">
+    <div class="systemLine">
+      <span class="systemLabel"></span>
+    </div>
+  </template>
+
+  <template id="taskColumnTemplate">
+    <section class="taskColumn">
+      <div class="taskColumnHeader">
+        <span class="taskColumnTitle"></span>
+        <span class="taskColumnCount"></span>
+      </div>
+      <div class="taskColumnBody"></div>
+    </section>
+  </template>
+
+  <template id="taskTemplate">
+    <article class="taskCard">
+      <div class="taskCardTop">
+        <span class="taskName"></span>
+        <span class="taskStatus"></span>
+      </div>
+      <div class="taskSummary"></div>
+      <div class="taskOwner subtle"></div>
+      <div class="taskUpdated subtle"></div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

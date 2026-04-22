@@ -1,0 +1,37 @@
+{
+  "name": "teamviz",
+  "version": "0.2.0",
+  "description": "Bring Claude-style team mode to Codex CLI with dynamic team synthesis and a localhost workgroup dashboard.",
+  "author": {
+    "name": "Xuyi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "team",
+    "mcp",
+    "visualization"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex TeamViz",
+    "shortDescription": "Codex team mode plus a live workgroup dashboard",
+    "longDescription": "Analyze a Codex task, build the smallest useful team for it, and stream the team’s actions to a localhost dashboard that looks like a workgroup chat.",
+    "developerName": "Xuyi",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Start team mode for this Codex task, choose the right team, and show the dashboard URL",
+      "Create a task-specific Codex team and mirror their workgroup chat to TeamViz",
+      "Analyze this task, bootstrap the right team, and visualize their handoffs in TeamViz"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/teamviz-icon.svg",
+    "logo": "./assets/teamviz-logo.svg",
+    "screenshots": []
+  }
+}

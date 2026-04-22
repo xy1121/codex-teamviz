@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+dist/
+build/
+
+data/
+*.log
+
+.DS_Store
+Thumbs.db
+
+.codex/

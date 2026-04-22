@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "teamviz": {
+      "command": "python",
+      "args": [
+        "./scripts/teamviz_server.py"
+      ],
+      "cwd": ".",
+      "env": {
+        "TEAMVIZ_PORT": "4317"
+      }
+    }
+  }
+}

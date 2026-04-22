@@ -1,0 +1,511 @@
+:root {
+  color-scheme: dark;
+  --bg: #071018;
+  --bg-soft: #0d1825;
+  --panel: rgba(9, 17, 28, 0.88);
+  --panel-strong: rgba(11, 20, 34, 0.96);
+  --line: rgba(136, 162, 191, 0.18);
+  --text: #edf3ff;
+  --muted: #90a4c5;
+  --teal: #2dd4bf;
+  --blue: #7dd3fc;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --shadow: 0 24px 90px rgba(3, 9, 18, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 18px;
+  color: var(--text);
+  font-family: Bahnschrift, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.1), transparent 28%),
+    radial-gradient(circle at top right, rgba(125, 211, 252, 0.14), transparent 30%),
+    linear-gradient(180deg, #08121d, #050b13);
+}
+
+.appShell {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1.7fr) minmax(280px, 0.95fr);
+  gap: 18px;
+  min-height: calc(100vh - 36px);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.sidebar,
+.taskShell {
+  border-radius: 26px;
+  padding: 22px;
+}
+
+.chatShell {
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(9, 17, 28, 0.88), rgba(7, 14, 24, 0.98)),
+    var(--panel);
+  padding: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--teal);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.subtle {
+  color: var(--muted);
+}
+
+.sidebarHeader h1,
+.chatHeader h2,
+.taskHeader h2 {
+  font-size: 28px;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.stats {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 22px;
+}
+
+.statCard {
+  border-radius: 18px;
+  border: 1px solid rgba(125, 211, 252, 0.1);
+  background: rgba(8, 14, 24, 0.72);
+  padding: 14px 16px;
+}
+
+.statLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.statValue {
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.memberList {
+  display: grid;
+  gap: 10px;
+}
+
+.memberCard {
+  --agent-accent: var(--blue);
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(8, 14, 24, 0.76);
+  border: 1px solid rgba(136, 162, 191, 0.12);
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #061018;
+  background: var(--agent-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.memberTop,
+.messageMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.memberName,
+.messageName,
+.taskName {
+  font-weight: 700;
+}
+
+.memberRole,
+.messageRole {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.presence {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(125, 211, 252, 0.14);
+  color: var(--blue);
+}
+
+.presence[data-status="done"] {
+  color: #86efac;
+  background: rgba(134, 239, 172, 0.14);
+}
+
+.presence[data-status="blocked"] {
+  color: var(--rose);
+  background: rgba(251, 113, 133, 0.14);
+}
+
+.presence[data-status="review"] {
+  color: var(--amber);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.presence[data-status="idle"] {
+  color: var(--muted);
+  background: rgba(144, 164, 197, 0.12);
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid rgba(136, 162, 191, 0.12);
+  background:
+    linear-gradient(135deg, rgba(45, 212, 191, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(10, 17, 29, 0.95), rgba(10, 17, 29, 0.78));
+}
+
+.chatMeta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metaPill {
+  display: grid;
+  gap: 3px;
+  min-width: 84px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(7, 14, 24, 0.72);
+  border: 1px solid rgba(136, 162, 191, 0.12);
+}
+
+.metaLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.chatFeed {
+  padding: 20px 24px 24px;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 16%),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 28px,
+      rgba(255, 255, 255, 0.015) 29px,
+      transparent 30px
+    );
+}
+
+.systemLine {
+  justify-self: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(136, 162, 191, 0.12);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.messageRow {
+  --agent-accent: var(--blue);
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.messageBody {
+  min-width: 0;
+}
+
+.timestamp {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.messageBubble {
+  margin-top: 6px;
+  padding: 14px 16px 12px;
+  border-radius: 6px 18px 18px 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+    rgba(8, 14, 24, 0.92);
+  border: 1px solid rgba(136, 162, 191, 0.14);
+  border-left: 3px solid var(--agent-accent);
+}
+
+.messageText {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+
+.messageTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.12);
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.subtleTag {
+  color: var(--muted);
+  background: rgba(136, 162, 191, 0.12);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.composerHint {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 16px 24px 22px;
+  border-top: 1px solid rgba(136, 162, 191, 0.12);
+  background: rgba(7, 14, 24, 0.82);
+}
+
+.composerAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  color: #061018;
+  font-weight: 800;
+}
+
+.composerBox {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: rgba(13, 24, 37, 0.94);
+  border: 1px solid rgba(136, 162, 191, 0.12);
+  color: var(--muted);
+}
+
+.taskBoard {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.protocolPanel {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(8, 14, 24, 0.7);
+  border: 1px solid rgba(136, 162, 191, 0.12);
+}
+
+.protocolMeta {
+  display: grid;
+  gap: 10px;
+}
+
+.protocolCard {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(7, 14, 24, 0.86);
+  border: 1px solid rgba(136, 162, 191, 0.12);
+}
+
+.protocolLabel,
+.protocolBlockTitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.protocolValue,
+.protocolCopy {
+  line-height: 1.5;
+}
+
+.protocolBlock {
+  display: grid;
+  gap: 8px;
+}
+
+.phaseRail,
+.chipRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.phaseStep,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(136, 162, 191, 0.12);
+  background: rgba(125, 211, 252, 0.09);
+  color: var(--text);
+}
+
+.phaseStep {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), rgba(125, 211, 252, 0.14));
+}
+
+.taskColumn {
+  border-radius: 18px;
+  padding: 14px;
+  border: 1px solid rgba(136, 162, 191, 0.12);
+  background: rgba(8, 14, 24, 0.78);
+}
+
+.taskColumnHeader,
+.taskCardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.taskColumnTitle {
+  font-weight: 700;
+}
+
+.taskColumnCount {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.taskColumnBody {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.taskCard {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(11, 20, 34, 0.92);
+  border: 1px solid rgba(136, 162, 191, 0.12);
+}
+
+.taskStatus {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+}
+
+.taskSummary {
+  margin: 10px 0 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.emptyState {
+  padding: 16px;
+  border-radius: 16px;
+  color: var(--muted);
+  border: 1px dashed rgba(136, 162, 191, 0.18);
+  background: rgba(8, 14, 24, 0.56);
+}
+
+.emptyState.compact {
+  padding: 12px;
+}
+
+@media (max-width: 1320px) {
+  .appShell {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .taskShell {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 920px) {
+  body {
+    padding: 10px;
+  }
+
+  .appShell {
+    grid-template-columns: 1fr;
+  }
+
+  .chatHeader {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}
